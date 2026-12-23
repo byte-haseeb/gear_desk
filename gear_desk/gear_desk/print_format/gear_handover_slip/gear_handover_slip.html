@@ -1,0 +1,26 @@
+<h2>{{ _("Gear handover slip") }}</h2>
+<p>
+	{{ _("Request") }}: <strong>{{ doc.name }}</strong><br>
+	{{ _("Handed to") }}: {{ (frappe.db.get_value("User", doc.requested_by, "full_name") or doc.requested_by) | e }}<br>
+	{{ _("Purpose") }}: {{ doc.purpose | e }}<br>
+	{{ _("Due back") }}: {{ doc.get_formatted("to_date") }}
+</p>
+<table class="table table-bordered">
+	<thead>
+		<tr>
+			<th>{{ _("Item") }}</th>
+			<th class="text-right">{{ _("Quantity") }}</th>
+			<th>{{ _("Condition on return") }}</th>
+		</tr>
+	</thead>
+	<tbody>
+		{% for row in doc.items %}
+		<tr>
+			<td>{{ row.gear_item | e }}</td>
+			<td class="text-right">{{ row.quantity }}</td>
+			<td></td>
+		</tr>
+		{% endfor %}
+	</tbody>
+</table>
+<p>{{ _("Received by") }}: ______________________ {{ _("Returned to") }}: ______________________</p>
