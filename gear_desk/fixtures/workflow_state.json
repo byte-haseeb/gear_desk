@@ -1,0 +1,5 @@
+[
+ {"doctype": "Workflow State", "name": "Draft", "workflow_state_name": "Draft", "style": "", "modified": "2026-12-23 12:00:00.000000"},
+ {"doctype": "Workflow State", "name": "Pending Approval", "workflow_state_name": "Pending Approval", "style": "Warning", "modified": "2026-12-23 12:00:00.000000"},
+ {"doctype": "Workflow State", "name": "Returned", "workflow_state_name": "Returned", "style": "Info", "modified": "2026-12-23 12:00:00.000000"}
+]

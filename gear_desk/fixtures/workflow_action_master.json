@@ -1,0 +1,5 @@
+[
+ {"doctype": "Workflow Action Master", "name": "Send for Approval", "workflow_action_name": "Send for Approval", "modified": "2026-12-23 12:00:00.000000"},
+ {"doctype": "Workflow Action Master", "name": "Reopen", "workflow_action_name": "Reopen", "modified": "2026-12-23 12:00:00.000000"},
+ {"doctype": "Workflow Action Master", "name": "Mark Returned", "workflow_action_name": "Mark Returned", "modified": "2026-12-23 12:00:00.000000"}
+]

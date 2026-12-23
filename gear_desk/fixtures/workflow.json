@@ -1,0 +1,27 @@
+[
+ {
+  "doctype": "Workflow",
+  "name": "Gear Request Approval",
+  "workflow_name": "Gear Request Approval",
+  "document_type": "Gear Request",
+  "workflow_state_field": "workflow_state",
+  "is_active": 1,
+  "override_status": 0,
+  "send_email_alert": 0,
+  "modified": "2026-12-23 12:00:00.000000",
+  "states": [
+   {"state": "Draft", "doc_status": "0", "allow_edit": "Gear User"},
+   {"state": "Pending Approval", "doc_status": "0", "allow_edit": "Gear Manager"},
+   {"state": "Rejected", "doc_status": "0", "allow_edit": "Gear User"},
+   {"state": "Approved", "doc_status": "1", "allow_edit": "Gear Manager"},
+   {"state": "Returned", "doc_status": "1", "allow_edit": "Gear Manager"}
+  ],
+  "transitions": [
+   {"state": "Draft", "action": "Send for Approval", "next_state": "Pending Approval", "allowed": "Gear User", "allow_self_approval": 1},
+   {"state": "Pending Approval", "action": "Approve", "next_state": "Approved", "allowed": "Gear Manager", "allow_self_approval": 0},
+   {"state": "Pending Approval", "action": "Reject", "next_state": "Rejected", "allowed": "Gear Manager", "allow_self_approval": 1},
+   {"state": "Rejected", "action": "Reopen", "next_state": "Draft", "allowed": "Gear User", "allow_self_approval": 1},
+   {"state": "Approved", "action": "Mark Returned", "next_state": "Returned", "allowed": "Gear Manager", "allow_self_approval": 1}
+  ]
+ }
+]
