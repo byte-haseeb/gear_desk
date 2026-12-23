@@ -1,0 +1,37 @@
+{
+ "actions": [],
+ "autoname": "format:GR-{#####}",
+ "creation": "2026-12-23 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["purpose", "requested_by", "workflow_state", "column_break_main", "from_date", "to_date", "returned_on", "items_section", "items", "amended_from"],
+ "fields": [
+  {"fieldname": "purpose", "fieldtype": "Data", "in_list_view": 1, "label": "Purpose", "reqd": 1},
+  {"fieldname": "requested_by", "fieldtype": "Link", "in_standard_filter": 1, "label": "Requested By", "options": "User", "read_only": 1},
+  {"allow_on_submit": 1, "fieldname": "workflow_state", "fieldtype": "Link", "hidden": 1, "in_standard_filter": 1, "label": "Workflow State", "no_copy": 1, "options": "Workflow State", "read_only": 1},
+  {"fieldname": "column_break_main", "fieldtype": "Column Break"},
+  {"fieldname": "from_date", "fieldtype": "Date", "in_list_view": 1, "label": "From Date", "reqd": 1},
+  {"fieldname": "to_date", "fieldtype": "Date", "in_list_view": 1, "label": "To Date", "reqd": 1},
+  {"allow_on_submit": 1, "depends_on": "returned_on", "fieldname": "returned_on", "fieldtype": "Date", "label": "Returned On", "no_copy": 1, "read_only": 1},
+  {"fieldname": "items_section", "fieldtype": "Section Break", "label": "Items"},
+  {"fieldname": "items", "fieldtype": "Table", "label": "Items", "options": "Gear Request Item", "reqd": 1},
+  {"fieldname": "amended_from", "fieldtype": "Link", "label": "Amended From", "no_copy": 1, "options": "Gear Request", "print_hide": 1, "read_only": 1}
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-23 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Gear Desk",
+ "name": "Gear Request",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "Gear Manager", "submit": 1, "write": 1},
+  {"create": 1, "if_owner": 1, "print": 1, "read": 1, "role": "Gear User", "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "purpose",
+ "track_changes": 1
+}
